@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem id="menu_usecase_root" name="Use Case PPT" sequence="10"/>
+
+    <menuitem id="menu_usecase_entries"
+              name="Entries"
+              parent="menu_usecase_root"
+              action="action_usecase_entries"
+              sequence="10"/>
+
+    <menuitem id="menu_usecase_categories"
+              name="Categories"
+              parent="menu_usecase_root"
+              action="action_usecase_categories"
+              sequence="20"/>
+</odoo>
