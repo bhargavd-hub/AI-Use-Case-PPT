@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- usecase.entry views -->
+    <record id="view_usecase_entry_tree" model="ir.ui.view">
+        <field name="name">usecase.entry.tree</field>
+        <field name="model">usecase.entry</field>
+        <field name="arch" type="xml">
+            <tree string="Use Case Entries">
+                <field name="title"/>
+                <field name="category"/>
+                <field name="link"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_usecase_entry_form" model="ir.ui.view">
+        <field name="name">usecase.entry.form</field>
+        <field name="model">usecase.entry</field>
+        <field name="arch" type="xml">
+            <form string="Use Case Entry">
+                <sheet>
+                    <group>
+                        <field name="title"/>
+                        <field name="category"/>
+                        <field name="description"/>
+                        <field name="link"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_usecase_entry_search" model="ir.ui.view">
+        <field name="name">usecase.entry.search</field>
+        <field name="model">usecase.entry</field>
+        <field name="arch" type="xml">
+            <search string="Search Entries">
+                <field name="title"/>
+                <field name="category"/>
+                <filter name="filter_category" string="Has Category" domain="[('category', '!=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_category" string="Category" context="{'group_by': 'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- usecase.category views -->
+    <record id="view_usecase_category_tree" model="ir.ui.view">
+        <field name="name">usecase.category.tree</field>
+        <field name="model">usecase.category</field>
+        <field name="arch" type="xml">
+            <tree string="Use Case Categories">
+                <field name="name"/>
+                <field name="entry_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_usecase_category_form" model="ir.ui.view">
+        <field name="name">usecase.category.form</field>
+        <field name="model">usecase.category</field>
+        <field name="arch" type="xml">
+            <form string="Use Case Category">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_entries"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-list">
+                            <field name="entry_count" string="Entries" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- actions -->
+    <record id="action_usecase_entries" model="ir.actions.act_window">
+        <field name="name">Entries</field>
+        <field name="res_model">usecase.entry</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_usecase_entry_search"/>
+    </record>
+
+    <record id="action_usecase_categories" model="ir.actions.act_window">
+        <field name="name">Categories</field>
+        <field name="res_model">usecase.category</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
