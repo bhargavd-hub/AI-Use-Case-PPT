@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ai_usecase_root" name="AI Use Cases" sequence="10"/>
+
+    <menuitem
+        id="menu_ai_usecase_items"
+        name="Use Cases"
+        parent="menu_ai_usecase_root"
+        action="action_ai_usecase"
+        sequence="10"
+    />
+</odoo>
